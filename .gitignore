@@ -1,0 +1,11 @@
+# Dependencias y compilaciones locales
+node_modules/
+www/
+android/
+dist-pages/
+*.apk
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini

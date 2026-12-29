@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yanne Diario — Diario, Notas, HP &amp; Marvel DOOM</title>
+  <link rel="icon" href="assets/icons/icon-192.png?v=5" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=5" />
+  <meta name="theme-color" content="#7e22ce" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+</head>
+<body class="theme-hogwarts">
+  <!-- Partículas mágicas / energía Latveriana -->
+  <div class="magic-stars" aria-hidden="true"></div>
+
+  <!-- Pantalla de Entrada DOOM (5 segundos, se puede omitir) -->
+  <div id="doom-splash-overlay" class="doom-splash-overlay hidden" role="dialog" aria-modal="true" aria-label="Intro Doctor Doom">
+    <div class="doom-energy-ring"></div>
+    <div class="doom-splash-inner">
+      <div id="doom-splash-mask" class="doom-splash-mask"></div>
+      <div class="doom-splash-kicker">LATVERIA • AVENGERS: DOOMSDAY</div>
+      <h1 class="doom-splash-title" data-text="DOOM">DOOM</h1>
+      <p class="doom-splash-sub">Sala Digital de Cómics • Acceso Autorizado</p>
+      <div class="doom-progress-track">
+        <div id="doom-progress-bar" class="doom-progress-bar"></div>
+      </div>
+      <div class="doom-splash-footer">
+        <span id="doom-countdown-text">Entrando en 5s…</span>
+        <button type="button" id="doom-skip-btn" class="doom-skip-btn">Omitir ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla de Bloqueo PIN Opcional (desactivado por defecto) -->
+  <div id="pin-lock-overlay" class="pin-lock-overlay hidden" role="dialog" aria-modal="true" aria-label="Bloqueo con PIN">
+    <div class="pin-card" id="pin-lock-card">
+      <img src="assets/icons/icon-192.png?v=5" alt="Yanne Diario" class="pin-app-icon" />
+      <h2 class="pin-title">Yanne Diario</h2>
+      <p class="pin-subtitle">Ingresa tu PIN personal para entrar</p>
+      <div id="pin-dots" class="pin-dots"></div>
+      <p id="pin-error-msg" class="pin-error-msg" aria-live="polite"></p>
+      <div class="pin-keypad">
+        <button type="button" class="pin-key" data-pin-key="1">1</button>
+        <button type="button" class="pin-key" data-pin-key="2">2</button>
+        <button type="button" class="pin-key" data-pin-key="3">3</button>
+        <button type="button" class="pin-key" data-pin-key="4">4</button>
+        <button type="button" class="pin-key" data-pin-key="5">5</button>
+        <button type="button" class="pin-key" data-pin-key="6">6</button>
+        <button type="button" class="pin-key" data-pin-key="7">7</button>
+        <button type="button" class="pin-key" data-pin-key="8">8</button>
+        <button type="button" class="pin-key" data-pin-key="9">9</button>
+        <button type="button" class="pin-key pin-key-fn" data-pin-key="back" aria-label="Borrar">⌫</button>
+        <button type="button" class="pin-key" data-pin-key="0">0</button>
+        <button type="button" class="pin-key pin-key-ok" data-pin-key="ok" aria-label="Entrar">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shell principal -->
+  <div id="app-shell" class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-crest" id="sidebar-house-crest" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>Yanne Diario</h1>
+          <span id="brand-subtitle">Edición Mágica</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Secciones principales">
+        <button class="nav-item active" data-section="dashboard">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Inicio</span>
+        </button>
+        <button class="nav-item" data-section="diary">
+          <span class="nav-icon">✒️</span>
+          <span class="nav-label">Diario</span>
+        </button>
+        <button class="nav-item" data-section="notes">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Notas</span>
+        </button>
+        <button class="nav-item" data-section="reminders">
+          <span class="nav-icon">🦉</span>
+          <span class="nav-label">Recordatorio</span>
+          <span class="nav-badge hidden" id="nav-reminder-badge">0</span>
+        </button>
+        <button class="nav-item" data-section="memories">
+          <span class="nav-icon">📸</span>
+          <span class="nav-label">Recuerdos</span>
+        </button>
+        <button class="nav-item" data-section="hp-books">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Libros HP</span>
+        </button>
+        <button class="nav-item" data-section="books">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">Mis Libros</span>
+        </button>
+        <button class="nav-item nav-item-marvel" data-section="marvel">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">Marvel • DOOM</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-open-hat" class="btn-outline-magic" title="Repetir ceremonia del Sombrero Seleccionador">
+          🎩 <span>Sombrero Mágico</span>
+        </button>
+        <button id="btn-backup-data" class="btn-outline-magic" title="Exportar o importar respaldo">
+          💾 <span>Respaldo</span>
+        </button>
+        <a href="descargar.html" id="btn-download-page" class="btn-outline-magic" style="text-align:center; text-decoration:none;">
+          📲 <span>Descargar App (.apk)</span>
+        </a>
+        <button id="btn-pin-settings" class="btn-outline-magic" title="Activar o cambiar PIN opcional">
+          🔐 <span>PIN Opcional</span>
+        </button>
+        <button id="btn-toggle-phone" class="btn-outline-magic" title="Alternar vista de teléfono">
+          📱 <span id="phone-mode-label">Vista Teléfono</span>
+        </button>
+        <button id="btn-edit-profile" class="btn-ghost-magic" title="Cambiar tu nombre">
+          ✨ <strong id="profile-name-badge">Yanne</strong>
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Abrir menú">☰</button>
+          <div id="topbar-house-crest" class="topbar-house-crest hidden" title="Casa Ravenclaw"></div>
+          <div>
+            <h2 id="topbar-title">Inicio Mágico</h2>
+            <p id="topbar-subtitle" class="topbar-date"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-clock" id="live-clock">00:00</div>
+          <button id="btn-notif-perm" class="btn-chip" title="Activar notificaciones del navegador">
+            🔔 <span id="notif-status-text">Avisos</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="character-banner" class="character-banner"></section>
+      <main id="main-view" class="main-view"></main>
+      <section id="random-cameo-slot" class="random-cameo-slot"></section>
+    </div>
+  </div>
+
+  <!-- Modal de Recordatorio con Personaje de Harry Potter Aleatorio -->
+  <div id="reminder-ring-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card alarm-ring-card hp-notif-card">
+      <div class="hp-notif-avatar-wrap">
+        <img id="ring-char-img" src="assets/characters/hedwig.jpg" alt="Personaje" class="hp-notif-avatar" />
+      </div>
+      <div id="ring-char-name" class="hp-notif-speaker">🦉 Hedwig te recuerda</div>
+      <h3 id="ring-title" class="hp-notif-title">Recordatorio</h3>
+      <p id="ring-time" class="ring-time-display">08:00</p>
+      <p id="ring-char-message" class="hp-notif-speech"></p>
+      <p id="ring-desc" class="muted" style="font-size:0.86rem; margin-top:6px;"></p>
+      <div class="modal-actions" style="flex-wrap:wrap; justify-content:center; margin-top:16px;">
+        <button id="btn-complete-reminder" class="btn-primary">✅ Ya lo hice</button>
+        <button id="btn-snooze-reminder" class="btn-secondary">⏰ Posponer 5 min</button>
+        <button id="btn-stop-reminder" class="btn-outline-magic">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Genérico -->
+  <div id="app-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="app-modal-content"></div>
+  </div>
+
+  <!-- Modal Sombrero Seleccionador / Cuestionario -->
+  <div id="tutorial-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card tutorial-modal-card" id="tutorial-modal-content"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Librerías locales offline para lectura exacta de Cómics PDF y Word (.docx) -->
+  <script src="js/vendor/pdf.min.js"></script>
+  <script src="js/vendor/jszip.min.js"></script>
+  <script src="js/vendor/docx-preview.min.js"></script>
+
+  <!-- Scripts de la app -->
+  <script src="js/db.js?v=4"></script>
+  <script src="js/pin.js?v=2"></script>
+  <script src="js/audio.js?v=2"></script>
+  <script src="js/backup.js?v=2"></script>
+  <script src="js/characters.js?v=5"></script>
+  <script src="js/notifications.js?v=2"></script>
+  <script src="js/data/hp-books.js?v=2"></script>
+  <script src="js/modules/dashboard.js?v=4"></script>
+  <script src="js/modules/diary.js?v=2"></script>
+  <script src="js/modules/notes.js?v=2"></script>
+  <script src="js/modules/reminders.js?v=2"></script>
+  <script src="js/modules/memories.js?v=2"></script>
+  <script src="js/modules/hp-library.js?v=2"></script>
+  <script src="js/modules/books.js?v=4"></script>
+  <script src="js/modules/marvel.js?v=2"></script>
+  <script src="js/modules/tutorial.js?v=2"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>

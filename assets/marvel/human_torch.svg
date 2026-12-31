@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="htBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="48%" stop-color="#9a3412"/>
+      <stop offset="100%" stop-color="#050b07"/>
+    </radialGradient>
+    <linearGradient id="htFlame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#htBg)"/>
+  <!-- Corona de fuego -->
+  <path d="M120 20 C145 55 182 62 176 112 C192 98 198 124 182 152 C198 186 172 222 120 222 C68 222 42 186 58 152 C42 124 48 98 64 112 C58 62 95 55 120 20 Z" fill="url(#htFlame)" opacity="0.9"/>
+  <!-- Emblema 4 Fantástico en pecho -->
+  <circle cx="120" cy="186" r="34" fill="#0f172a" stroke="#fde047" stroke-width="4"/>
+  <text x="120" y="201" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="42" fill="#fef08a">4</text>
+  <!-- Silueta rostro flamígero -->
+  <ellipse cx="120" cy="108" rx="44" ry="52" fill="#fff7ed" stroke="#f59e0b" stroke-width="4"/>
+  <path d="M90 100 L110 104 L92 110 Z" fill="#f97316"/>
+  <path d="M150 100 L130 104 L148 110 Z" fill="#f97316"/>
+  <!-- Líneas de calor -->
+  <g fill="#fef08a">
+    <circle cx="44" cy="64" r="3"/><circle cx="196" cy="58" r="4"/><circle cx="188" cy="176" r="2.5"/><circle cx="52" cy="168" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="thBg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="55%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#040906"/>
+    </radialGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="55%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#thBg)"/>
+  <!-- Hombros masivos de roca -->
+  <path d="M14 240 L28 172 L78 152 L162 152 L212 172 L226 240 Z" fill="url(#rock)" stroke="#271205" stroke-width="5"/>
+  <!-- Cabeza rocosa -->
+  <polygon points="74,64 120,46 166,64 176,120 156,162 84,162 64,120" fill="url(#rock)" stroke="#271205" stroke-width="5"/>
+  <!-- Grietas geométricas -->
+  <g stroke="#271205" stroke-width="4" fill="none">
+    <path d="M74 92 L120 82 L166 92"/>
+    <path d="M120 46 L120 162"/>
+    <path d="M68 122 L100 126 M172 122 L140 126"/>
+    <path d="M88 142 L152 142"/>
+    <path d="M68 172 L96 240 M172 172 L144 240"/>
+  </g>
+  <!-- Ojos azules brillantes -->
+  <rect x="86" y="96" width="22" height="12" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="132" y="96" width="22" height="12" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/>
+</svg>
